@@ -1,0 +1,180 @@
+{
+  "type" : "FeatureCollection",
+  "features" : [
+    {
+      "type" : "Feature",
+      "id" : 0,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -71.475339685955205,
+          -32.783251814878298
+        ]
+      },
+      "properties" : {
+        "FID" : 0,
+        "Nombre_Dat" : "Data Center Puchuncavi",
+        "Propietari" : "DC Puchuncavi SpA",
+        "Empresa_cl" : "FlexenGlobal",
+        "Tipo" : "Sin información",
+        "MW_actual" : "Sin información",
+        "MW_máximo" : "200 MW",
+        "Comuna" : "Puchuncaví",
+        "Dirección" : " ",
+        "Coordenada" : -32.783251999999997,
+        "coordenads" : -71.475340000000003,
+        "Estado" : "Proyecto"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 1,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -70.837580689269899,
+          -33.503672494779202
+        ]
+      },
+      "properties" : {
+        "FID" : 1,
+        "Nombre_Dat" : "Proyecto PDK2",
+        "Propietari" : "Krelo Chile SpA",
+        "Empresa_cl" : "Promigas S.A. E.S.P.",
+        "Tipo" : "Sin información",
+        "MW_actual" : "Sin información",
+        "MW_máximo" : "60 MW",
+        "Comuna" : "Maipú",
+        "Dirección" : " ",
+        "Coordenada" : -33.503672000000002,
+        "coordenads" : -70.837581,
+        "Estado" : "Proyecto"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 2,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -70.810949198639307,
+          -33.303286585380697
+        ]
+      },
+      "properties" : {
+        "FID" : 2,
+        "Nombre_Dat" : "Data Center BWO",
+        "Propietari" : "BIWO Renewables SpA",
+        "Empresa_cl" : "Biwo Renovables",
+        "Tipo" : "Sin información",
+        "MW_actual" : "Sin información",
+        "MW_máximo" : "80 MW",
+        "Comuna" : "Lampa",
+        "Dirección" : " ",
+        "Coordenada" : -33.303286999999997,
+        "coordenads" : -70.810948999999994,
+        "Estado" : "Proyecto"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 3,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -70.606842,
+          -33.632696000000003
+        ]
+      },
+      "properties" : {
+        "FID" : 3,
+        "Nombre_Dat" : "Data Center Puente Alto",
+        "Propietari" : "DCI Concon SpA",
+        "Empresa_cl" : "DCI Data Partners Spa",
+        "Tipo" : "Sin información",
+        "MW_actual" : "Sin información",
+        "MW_máximo" : "200 MW",
+        "Comuna" : "Puente Alto",
+        "Dirección" : " ",
+        "Coordenada" : -33.632696000000003,
+        "coordenads" : -70.606842,
+        "Estado" : "Proyecto"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 4,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -70.757405000000006,
+          -33.319960000000002
+        ]
+      },
+      "properties" : {
+        "FID" : 4,
+        "Nombre_Dat" : "Data Center Nueva Lampa",
+        "Propietari" : "DCI Concon SpA",
+        "Empresa_cl" : "DCI Data Partners Spa",
+        "Tipo" : "Sin información",
+        "MW_actual" : "Sin información",
+        "MW_máximo" : "200 MW",
+        "Comuna" : "Lampa",
+        "Dirección" : " ",
+        "Coordenada" : -33.319960000000002,
+        "coordenads" : -70.757405000000006,
+        "Estado" : "Proyecto"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 5,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -71.472296999999998,
+          -32.935312000000003
+        ]
+      },
+      "properties" : {
+        "FID" : 5,
+        "Nombre_Dat" : "Data Center Concón",
+        "Propietari" : "DCI Concon SpA",
+        "Empresa_cl" : "DCI Data Partners Spa",
+        "Tipo" : "Sin información",
+        "MW_actual" : "Sin información",
+        "MW_máximo" : "150 MW",
+        "Comuna" : "Concón",
+        "Dirección" : " ",
+        "Coordenada" : -32.935312000000003,
+        "coordenads" : -71.472296999999998,
+        "Estado" : "Proyecto"
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 6,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          -71.618064000000004,
+          -33.090558999999999
+        ]
+      },
+      "properties" : {
+        "FID" : 6,
+        "Nombre_Dat" : "Datacenter ADC-CH-Valparaíso",
+        "Propietari" : "Acciona Energía Chile SpA",
+        "Empresa_cl" : "Acciona S.A.",
+        "Tipo" : "Sin información",
+        "MW_actual" : "Sin información",
+        "MW_máximo" : "151 MW",
+        "Comuna" : "Valparaiso",
+        "Dirección" : " ",
+        "Coordenada" : -33.090558999999999,
+        "coordenads" : -71.618064000000004,
+        "Estado" : "Proyecto"
+      }
+    }
+  ]
+}
