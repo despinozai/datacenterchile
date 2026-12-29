@@ -405,22 +405,52 @@
             return { lat, lon };
         }
 
+        // Soporta v2: Coordenada/coordenads numéricos o strings separados
+        function parseCoordFromProps(props) {
+            const c1 = props.Coordenada;
+            const c2 = props.coordenads;
+            if (c1 !== undefined && c1 !== null && c2 !== undefined && c2 !== null && String(c1).trim() !== '' && String(c2).trim() !== '') {
+                const a = parseFloat(String(c1).replace(',', '.'));
+                const b = parseFloat(String(c2).replace(',', '.'));
+                if (!isNaN(a) && !isNaN(b)) {
+                    // Detectar orden: lat suele estar entre -56 y -17 en Chile
+                    let lat, lon;
+                    if (Math.abs(a) <= 90 && Math.abs(b) > 90) { lat = a; lon = b; }
+                    else if (Math.abs(b) <= 90 && Math.abs(a) > 90) { lat = b; lon = a; }
+                    else { lat = a; lon = b; } // asume lat, lon
+                    if (lat > 0) lat = -Math.abs(lat);
+                    if (lon > 0) lon = -Math.abs(lon);
+                    if (lat >= -56 && lat <= -17 && lon >= -110 && lon <= -66) return { lat, lon };
+                }
+            }
+            return parseCoordenadaString(c1);
+        }
+
         // ================== INICIALIZACIÓN ==================
         document.addEventListener('DOMContentLoaded', function () {
-            fetch('data/datacenter.json')
-                .then(res => {
+            Promise.all([
+                fetch('data/datacenter.json').then(res => {
                     if (!res.ok) throw new Error('No se pudo cargar data/datacenter.json');
                     return res.json();
+                }),
+                fetch('data/datacenter_v2.json').then(res => {
+                    if (!res.ok) throw new Error('No se pudo cargar data/datacenter_v2.json');
+                    return res.json();
+                }).catch(err => {
+                    console.warn('No se pudo cargar datacenter_v2.json:', err);
+                    return { features: [] };
                 })
-                .then(data => {
+            ])
+                .then(([data1, data2]) => {
                     let descartados = 0;
+                    const rawFeatures = [...(data1.features || []), ...(data2.features || [])];
 
-                    featuresData = (data.features || [])
+                    featuresData = rawFeatures
                         .map(f => {
                             const props = f.properties || {};
 
-                            // 1) Preferimos SIEMPRE properties.Coordenada (lat, lon en grados)
-                            let coord = parseCoordenadaString(props.Coordenada);
+                            // 1) Preferimos propiedades de coordenadas (soporta v1 y v2)
+                            let coord = parseCoordFromProps(props);
 
                             // 2) Fallback: geometry.coordinates SOLO si está en rango válido (GeoJSON: [lon, lat])
                             if (!coord && f.geometry && Array.isArray(f.geometry.coordinates) && f.geometry.coordinates.length === 2) {
@@ -452,14 +482,14 @@
                         f.properties.Empresa_cl = normalizeText(f.properties.Empresa_cl);
                     });
 
-                    console.log(`✅ ${featuresData.length} data centers cargados | 🗑️ ${descartados} descartados`);
+                    console.log(`✅ ${featuresData.length} data centers cargados (v1+v2) | ❌ ${descartados} descartados`);
                     initApp();
                 })
                 .catch(err => {
                     console.error('Error cargando datos:', err);
                     document.getElementById('mapCount').textContent = 'Error al cargar datos';
                     document.getElementById('companyList').innerHTML =
-                        '<div class="text-xs text-red-500 text-center py-4">Error al cargar data/datacenter.json<br><span class="text-[10px]">Abre con un servidor local (python -m http.server 8000), no con file://</span></div>';
+                        '<div class="text-xs text-red-500 text-center py-4">Error al cargar datos<br><span class="text-[10px]">Abre con un servidor local (python -m http.server 8000), no con file://</span></div>';
                 });
         });
 
